@@ -52,7 +52,7 @@ $user_me = mysqli_fetch_assoc($query_me);
 <body>
 <?php include 'navbar.php'; ?>
 
-<div class="container-fluid mt-3">
+<div class="container-fluid mt-2">
     <div class="row">
         <div class="col-md-5 mb-3">
             <div class="card border-0 shadow-lg overflow-hidden" style="border-radius: 15px;">
