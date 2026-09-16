@@ -78,84 +78,95 @@ $kode_invoice = $prefix . str_pad($new_number, 3, "0", STR_PAD_LEFT);
 <body>
     <?php include 'navbar.php'; ?>
     <div class="container-fluid mt-2">
-        <div class="row">
-           <div class="col-md-9">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h4 class="fw-bold"><i class="bi bi-card-list me-2"></i>Menu GoEat</h4>
-                    <input type="text" id="searchMenu" class="form-control w-25 shadow-lg" placeholder="Pencarian menu...">
-                </div>
-
-                <div class="row" id="menu-container">
-                    <?php 
-                    // Pastikan variabel $query_menu di atas file menggunakan:
-                    // $query_menu = mysqli_query($conn, "SELECT * FROM tb_menu WHERE status_menu = 'Aktif' AND stok_menu > 0");
-                    
-                    if (mysqli_num_rows($query_menu) > 0): 
-                        while($menu = mysqli_fetch_assoc($query_menu)): 
-                    ?>
-                        <div class="col-md-2 col-sm-6 menu-item mb-4" data-nama="<?= strtolower($menu['nama_menu']); ?>">
-                            <div class="card product-card shadow-lg text-center border-0 h-100" 
-                                style="cursor: pointer; border-radius: 12px; overflow: hidden;"
-                                onclick="addToCart(<?= $menu['id_menu']; ?>, '<?= addslashes($menu['nama_menu']); ?>', <?= $menu['harga_jual']; ?>)">
-                                
-                                <div class="img-wrapper position-relative bg-light overflow-hidden" style="height: 180px;">
-                                    <?php 
-                                    $path_foto = $menu['foto_menu'];
-                                    if(!empty($path_foto) && file_exists($path_foto)): 
-                                    ?>
-                                        <img src="<?= $path_foto; ?>" class="w-100 h-100 object-fit-contain p-0" alt="<?= $menu['nama_menu']; ?>">
-                                    <?php else: ?>
-                                        <div class="w-100 h-100 bg-light d-flex flex-column align-items-center justify-content-center text-muted">
-                                            <i class="bi bi-image-fill fs-1"></i>
-                                            <small style="font-size: 0.6rem;">Tidak ada foto</small>
-                                        </div>
-                                    <?php endif; ?>
-                                    
-                                    <span class="badge bg-dark position-absolute top-0 end-0 m-2" style="font-size: 0.7rem;">
-                                        <?= $menu['kategori']; ?>
-                                    </span>
-                                </div>
-
-                                <div class="card-body p-2 pb-3">
-                                    <h6 class="fw-bold text-dark text-truncate mb-1"><?= $menu['nama_menu']; ?></h6>
-                                    <p class="text-success fw-bold mb-0">
-                                        Rp <?= number_format($menu['harga_jual'], 0, ',', '.'); ?>
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    <?php 
-                        endwhile; 
-                    else: 
-                        // Tampilan jika tidak ada menu yang Aktif atau Stok 0
-                    ?>
-                        <div class="col-12 text-center py-5 text-muted">
-                            <i class="bi bi-box-sealer fs-1" style="font-size: 3rem;"></i>
-                            <p class="mt-3 fw-bold">Opps! Tidak ada menu aktif.</p>
-                            <p class="small">Pastikan status menu 'Aktif' dan stok tersedia di pengaturan produk.</p>
-                        </div>
-                    <?php endif; ?>
+    <div class="row g-3">
+        <!-- KOLOM KIRI: DAFTAR MENU -->
+        <div class="col-12 col-lg-8 col-xl-9">
+            <!-- Header & Search Box Responsif -->
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+                <h4 class="fw-bold mb-0"><i class="bi bi-card-list me-2"></i>Menu GoEat</h4>
+                <div class="search-wrapper" style="max-width: 300px; width: 100%;">
+                    <input type="text" id="searchMenu" class="form-control shadow-sm" placeholder="Pencarian menu...">
                 </div>
             </div>
-            <div class="col-md-3">
-                <div class="card cart-container shadow-lg text-center border-0 p-4">
-                    <h5 class="fw-bold border-bottom pb-3 mb-3"><i class="bi bi-receipt me-2"></i>Pesanan Aktif</h5>
-                    
-                    <div id="cart-items"></div>
 
-                    <div class="border-top pt-3 mt-3">
-                        <div class="d-flex justify-content-between mb-4 fw-bold fs-4">
-                            <span>Total</span>
-                            <span class="text-primary" id="total-price">Rp 0</span>
+            <!-- Grid Produk Responsif -->
+            <div class="row g-2 g-md-3" id="menu-container">
+                <?php 
+                if (mysqli_num_rows($query_menu) > 0): 
+                    while($menu = mysqli_fetch_assoc($query_menu)): 
+                ?>
+                    <!-- 
+                        col-6       : 2 kartu per baris di layar HP
+                        col-sm-4    : 3 kartu per baris di HP besar / Tablet kecil
+                        col-md-3    : 4 kartu per baris di Tablet / Laptop sedang
+                        col-xl-2    : 6 kartu per baris di Monitor Layar Lebar
+                    -->
+                    <div class="col-6 col-sm-4 col-md-3 col-xl-2 menu-item mb-2" data-nama="<?= strtolower($menu['nama_menu']); ?>">
+                        <div class="card product-card shadow-sm text-center border-0 h-100" 
+                            style="cursor: pointer; border-radius: 12px; overflow: hidden;"
+                            onclick="addToCart(<?= $menu['id_menu']; ?>, '<?= addslashes($menu['nama_menu']); ?>', <?= $menu['harga_jual']; ?>)">
+                            
+                            <div class="img-wrapper position-relative bg-light overflow-hidden" style="height: 150px;">
+                                <?php 
+                                $path_foto = $menu['foto_menu'];
+                                if(!empty($path_foto) && file_exists($path_foto)): 
+                                ?>
+                                    <img src="<?= $path_foto; ?>" class="w-100 h-100 object-fit-cover" alt="<?= $menu['nama_menu']; ?>">
+                                <?php else: ?>
+                                    <div class="w-100 h-100 bg-light d-flex flex-column align-items-center justify-content-center text-muted">
+                                        <i class="bi bi-image-fill fs-2"></i>
+                                        <small style="font-size: 0.65rem;">Tidak ada foto</small>
+                                    </div>
+                                <?php endif; ?>
+                                
+                                <span class="badge bg-dark position-absolute top-0 end-0 m-1" style="font-size: 0.65rem; opacity: 0.85;">
+                                    <?= $menu['kategori']; ?>
+                                </span>
+                            </div>
+
+                            <div class="card-body p-2 d-flex flex-column justify-content-between">
+                                <h6 class="fw-bold text-dark mb-1" style="font-size: 1rem;" title="<?= $menu['nama_menu']; ?>">
+                                    <?= $menu['nama_menu']; ?>
+                                </h6>
+                                <p class="text-success fw-bold mb-0" style="font-size: 0.85rem;">
+                                    Rp <?= number_format($menu['harga_jual'], 0, ',', '.'); ?>
+                                </p>
+                            </div>
                         </div>
-                        <button class="btn btn-pay w-100 fw-bold py-3 mb-3 shadow-sm" onclick="openPaymentModal()">
-                            PROSES BAYAR (F10)
-                        </button>
                     </div>
+                <?php 
+                    endwhile; 
+                else: 
+                ?>
+                    <div class="col-12 text-center py-5 text-muted">
+                        <i class="bi bi-box-sealer" style="font-size: 3rem;"></i>
+                        <p class="mt-3 fw-bold">Opps! Tidak ada menu aktif.</p>
+                        <p class="small">Pastikan status menu 'Aktif' dan stok tersedia di pengaturan produk.</p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- KOLOM KANAN: PESANAN AKTIF (KERANJANG) -->
+        <div class="col-12 col-lg-4 col-xl-3">
+            <div class="card cart-container shadow-sm text-center border-0 p-3 p-md-4 sticky-top" style="top: 80px;">
+                <h5 class="fw-bold border-bottom pb-2 mb-3"><i class="bi bi-receipt me-2"></i>Pesanan Aktif</h5>
+                
+                <div id="cart-items" style="max-height: 50vh; overflow-y: auto;"></div>
+
+                <div class="border-top pt-3 mt-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3 fw-bold fs-5">
+                        <span>Total</span>
+                        <span class="text-primary text-break" id="total-price">Rp 0</span>
+                    </div>
+                    <button class="btn btn-primary w-100 fw-bold py-3 mb-2 shadow-sm" onclick="openPaymentModal()">
+                        PROSES BAYAR (F10)
+                    </button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
     <div class="modal fade" id="modalBayar" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">

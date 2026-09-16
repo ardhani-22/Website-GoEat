@@ -244,111 +244,123 @@ $q_prod = mysqli_query($conn, $query_prod);
         </ul>
         <div class="tab-content">
             <div class="tab-pane fade show active" id="daftar-produk">
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
-                    <div class="d-flex align-items-center">
-                        <h5 class="fw-bold m-0">DAFTAR MENU</h5>
-                    </div>
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <div class="input-group rounded-pill overflow-hidden border" style="width: 250px;">
-                            <span class="input-group-text bg-white border-0 pe-1">
-                                <i class="bi bi-search"></i>
-                            </span>
-                            <input type="text" class="form-control border-start-0" id="searchGlobal" 
-                                placeholder="Pencarian menu..." autocomplete="off">
-                        </div>
-
-                        <button class="btn btn-primary px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalAddProduk">
-                            <i class="bi bi-plus-circle me-1"></i> Tambah Menu
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="row g-4" id="container-menu">
-    <?php
-    // Ambil data menu. Urutkan berdasarkan ID terbaru agar menu baru muncul di depan.
-    $sql_menu = mysqli_query($conn, "SELECT * FROM tb_menu ORDER BY id_menu DESC");
-
-    if (mysqli_num_rows($sql_menu) > 0):
-        while($m = mysqli_fetch_assoc($sql_menu)):
-            // Logika untuk menentukan warna status aktif/non-aktif
-            $is_aktif = (isset($m['status_menu']) && $m['status_menu'] == 'Aktif');
-    ?>
-    <div class="col-md-2 col-sm-6 menu-item">
-        <div class="card product-card shadow-sm text-center border-0 h-100" style="border-radius: 15px; overflow: hidden;">
-            <div class="img-wrapper position-relative bg-light" style="height: 180px;">
-                <img src="<?= (!empty($m['foto_menu']) && file_exists($m['foto_menu'])) ? $m['foto_menu'] : 'assets/img/no-image.png'; ?>" 
-                     class="w-100 h-100 object-fit-contain" alt="Menu">
-                
-                <span class="badge bg-dark position-absolute top-0 start-0 m-2" style="font-size: 0.7rem;">
-                    <?= $m['kategori']; ?>
-                </span>
-
-                <span class="badge position-absolute top-0 end-0 m-2 <?= $is_aktif ? 'bg-primary' : 'bg-secondary'; ?>" style="font-size: 0.7rem;">
-                    <i class="bi <?= $is_aktif ? 'bi-eye-fill' : 'bi-eye-slash-fill'; ?> me-1"></i>
-                    <?= $is_aktif ? 'Aktif' : 'Non-Aktif'; ?>
-                </span>
+    <!-- Header & Action Button -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <h5 class="fw-bold m-0">DAFTAR MENU</h5>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <div>
+                <button class="btn btn-primary px-3 rounded-pill" data-bs-toggle="modal" data-bs-target="#modalAddProduk">
+                    <i class="bi bi-plus-circle me-1"></i> Tambah Menu
+                </button>
             </div>
+            <div class="input-group rounded-pill overflow-hidden border" style="width: 400px;">
+                <span class="input-group-text bg-white border-0 pe-1">
+                    <i class="bi bi-search"></i>
+                </span>
+                <input type="text" class="form-control border-start-0" id="searchGlobal" placeholder="Pencarian menu..." autocomplete="off">
+            </div>
+        </div>
+    </div>
+    
+    <!-- Grid Kartu Produk -->
+    <div class="row g-3" id="container-menu">
+        <?php
+        $sql_menu = mysqli_query($conn, "SELECT * FROM tb_menu ORDER BY id_menu DESC");
 
-            <div class="card-body d-flex flex-column">
-                <h6 class="fw-bold text-truncate mb-1"><?= $m['nama_menu']; ?></h6>
-                <h5 class="text-success fw-bold mb-1">Rp <?= number_format($m['harga_jual'], 0, ',', '.'); ?></h5>
+        if (mysqli_num_rows($sql_menu) > 0):
+            while($m = mysqli_fetch_assoc($sql_menu)):
+                $is_aktif = (isset($m['status_menu']) && $m['status_menu'] == 'Aktif');
+        ?>
+        <!-- 
+            Breakpoints Responsif:
+            col-12     : 1 kartu penuh di HP kecil
+            col-sm-6   : 2 kartu per baris di HP sedang/besar
+            col-md-4   : 3 kartu per baris di Tablet/Laptop
+            col-lg-3   : 4 kartu per baris di Monitor Standar
+            col-xl-2   : 6 kartu per baris hanya di Monitor Sangat Lebar
+        -->
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2 menu-item">
+            <div class="card product-card shadow-sm border-0 h-100" style="border-radius: 12px; overflow: hidden;">
+                
+                <!-- Wrapper Gambar & Badges -->
+                <div class="img-wrapper position-relative bg-light overflow-hidden" style="height: 300px;">
+                    <img src="<?= (!empty($m['foto_menu']) && file_exists($m['foto_menu'])) ? $m['foto_menu'] : 'assets/img/no-image.png'; ?>" 
+                        class="img-fluid" style="object-fit: cover; width: 100%; height: 100%;">" alt="Menu">
 
-                <div class="bg-light rounded border mb-1">
-                    <small class="text-muted d-block" style="font-size: 0.7rem;">Stok Tersedia:</small>
-                    <span class="fw-bold <?= $m['stok_menu'] <= 0 ? 'text-danger' : 'text-dark'; ?>">
-                        <?= (float)$m['stok_menu']; ?> <small class="fw-normal"><?= $m['satuan_menu']; ?></small>
+                    <!-- <div class="mb-3 mx-auto border rounded bg-light d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; overflow: hidden;">
+                                    <img id="img-preview-menu" src="assets/img/placeholder-image.png" class="img-fluid" style="object-fit: cover; width: 100%; height: 100%;">
+                                </div>     -->
+                    
+                    <span class="badge bg-dark position-absolute top-0 start-0 m-2 opacity-75" style="font-size: 0.65rem;">
+                        <?= $m['kategori']; ?>
+                    </span>
+
+                    <span class="badge position-absolute top-0 end-0 m-2 <?= $is_aktif ? 'bg-primary' : 'bg-secondary'; ?>" style="font-size: 0.65rem;">
+                        <i class="bi <?= $is_aktif ? 'bi-eye-fill' : 'bi-eye-slash-fill'; ?> me-1"></i>
+                        <?= $is_aktif ? 'Aktif' : 'Non-Aktif'; ?>
                     </span>
                 </div>
 
-                <div class="mb-1">
-                    <?php if($m['stok_menu'] <= 0): ?>
-                        <span class="badge w-100 py-2 bg-danger-subtle text-danger border border-danger">
-                            <i class="bi bi-x-circle-fill me-1"></i> Habis
+                <!-- Isi Konten Kartu -->
+                <div class="card-body p-2 d-flex flex-column text-center">
+                    <h6 class="fw-bold text-truncate mb-1" style="font-size: 0.9rem;" title="<?= $m['nama_menu']; ?>">
+                        <?= $m['nama_menu']; ?>
+                    </h6>
+                    <h6 class="text-success fw-bold mb-2" style="font-size: 0.95rem;">
+                        Rp <?= number_format($m['harga_jual'], 0, ',', '.'); ?>
+                    </h6>
+
+                    <div class="bg-light rounded border py-1 mb-2">
+                        <small class="text-muted d-block" style="font-size: 0.65rem;">Stok Tersedia:</small>
+                        <span class="fw-bold fs-7 <?= $m['stok_menu'] <= 0 ? 'text-danger' : 'text-dark'; ?>">
+                            <?= (float)$m['stok_menu']; ?> <small class="fw-normal"><?= $m['satuan_menu']; ?></small>
                         </span>
-                    <?php else: ?>
-                        <span class="badge w-100 py-2 bg-success-subtle text-success border border-success">
-                            <i class="bi bi-check-circle-fill me-1"></i> Tersedia
-                        </span>
-                    <?php endif; ?>
+                    </div>
+
+                    <div class="mb-2">
+                        <?php if($m['stok_menu'] <= 0): ?>
+                            <span class="badge w-100 py-1 bg-danger-subtle text-danger border border-danger" style="font-size: 0.7rem;">
+                                <i class="bi bi-x-circle-fill me-1"></i> Habis
+                            </span>
+                        <?php else: ?>
+                            <span class="badge w-100 py-1 bg-success-subtle text-success border border-success" style="font-size: 0.7rem;">
+                                <i class="bi bi-check-circle-fill me-1"></i> Tersedia
+                            </span>
+                        <?php endif; ?>
+                    </div>
+
+                    <!-- Tombol Aksi di Bagian Bawah Kartu -->
+                    <div class="mt-auto">
+                        <?php if ($is_aktif): ?>
+                            <a href="proses_status.php?id=<?= $m['id_menu']; ?>&set=Non-Aktif" 
+                               class="btn btn-sm btn-warning w-100 shadow-sm py-1 fw-bold" style="font-size: 0.75rem;"
+                               onclick="return confirm('Non-Aktifkan menu ini dari kasir?')">
+                                <i class="bi bi-eye-slash me-1"></i> Non-Aktifkan
+                            </a>
+                        <?php else: ?>
+                            <a href="proses_status.php?id=<?= $m['id_menu']; ?>&set=Aktif" 
+                               class="btn btn-sm btn-primary w-100 shadow-sm py-1 fw-bold" style="font-size: 0.75rem;">
+                                <i class="bi bi-eye me-1"></i> Aktifkan
+                            </a>
+                        <?php endif; ?>
+                    </div>
                 </div>
 
-                <div class="mt-auto">
-    <div class="d-grid gap-2">
-        <?php if ($is_aktif): ?>
-            <a href="proses_status.php?id=<?= $m['id_menu']; ?>&set=Non-Aktif" 
-               class="btn btn-sm btn-warning shadow-sm py-2"
-               onclick="return confirm('Non-Aktifkan menu ini dari kasir?')">
-                <i class="bi bi-eye-slash me-1"></i> Non-Aktifkan Menu
-            </a>
-        <?php else: ?>
-            <a href="proses_status.php?id=<?= $m['id_menu']; ?>&set=Aktif" 
-               class="btn btn-sm btn-primary shadow-sm py-2">
-                <i class="bi bi-eye me-1"></i> Aktifkan Menu
-            </a>
+            </div>
+        </div>
+        <?php 
+            endwhile; 
+        else: 
+        ?>
+            <div class="col-12 text-center py-5">
+                <div class="text-muted">
+                    <i class="bi bi-inbox fs-1"></i>
+                    <p class="mt-2">Belum ada menu yang didaftarkan.</p>
+                </div>
+            </div>
         <?php endif; ?>
-
-        <!-- <button onclick="konfirmasiHapus(<?= $m['id_menu']; ?>, '<?= addslashes($m['nama_menu']); ?>')" 
-                class="btn btn-link btn-sm text-danger text-decoration-none mt-1">
-            <i class="bi bi-trash"></i> Hapus Permanen
-        </button> -->
     </div>
 </div>
-            </div>
-        </div>
-    </div>
-    <?php 
-        endwhile; 
-    else: 
-    ?>
-        <div class="col-12 text-center py-5">
-            <div class="text-muted">
-                <i class="bi bi-inbox fs-1"></i>
-                <p class="mt-2">Belum ada menu yang didaftarkan.</p>
-            </div>
-        </div>
-    <?php endif; ?>
-</div>
-            </div>
 
             <div class="tab-pane fade" id="produksi-menu">
                 <div class="card p-4">

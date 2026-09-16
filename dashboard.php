@@ -73,96 +73,96 @@ $q_trans = mysqli_query($conn, $query_str);
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-    :root { 
-        --goeat-blue: #0000FF; 
-        --goeat-dark: #315e88; 
-    }
+        :root { 
+            --goeat-blue: #0000FF; 
+            --goeat-dark: #315e88; 
+        }
 
-    body { 
-        background-color: #f8f9fa; 
-        font-family: 'Segoe UI', sans-serif; 
-        /* font-size 20px mungkin terlalu besar untuk dashboard, disarankan 16px atau hapus baris ini agar default */
-        font-size: 16px; 
-    }
+        body { 
+            background-color: #f8f9fa; 
+            font-family: 'Segoe UI', sans-serif; 
+            /* font-size 20px mungkin terlalu besar untuk dashboard, disarankan 16px atau hapus baris ini agar default */
+            font-size: 16px; 
+        }
 
-    /* Statistik Card & Icon */
-    .stat-card { border: none; border-radius: 15px; transition: transform 0.3s; }
-    .stat-card:hover { transform: translateY(-5px); }
-    .icon-box { 
-        width: 50px; 
-        height: 50px; 
-        background: rgba(255,255,255,0.2); 
-        border-radius: 12px; 
-        display: flex; 
-        align-items: center; 
-        justify-content: center; 
-        font-size: 1.5rem; 
-    }
+        /* Statistik Card & Icon */
+        .stat-card { border: none; border-radius: 15px; transition: transform 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .icon-box { 
+            width: 50px; 
+            height: 50px; 
+            background: rgba(255,255,255,0.2); 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.5rem; 
+        }
 
-    /* Welcome Section */
-    .welcome-section { 
-        background: white; 
-        border-radius: 15px; 
-        padding: 20px; 
-        margin-bottom: 10px; 
-        border-left: 5px solid var(--goeat-blue); 
-    }
+        /* Welcome Section */
+        .welcome-section { 
+            background: white; 
+            border-radius: 15px; 
+            padding: 20px; 
+            margin-bottom: 10px; 
+            border-left: 5px solid var(--goeat-blue); 
+        }
 
-    /* Button & Text Utility */
-    .text-orange { color: var(--goeat-blue) !important; }
-    .btn-warning { background-color: var(--goeat-blue); border: none; color: white; }
-    .btn-warning:hover { background-color: var(--goeat-dark); color: white; }
+        /* Button & Text Utility */
+        .text-orange { color: var(--goeat-blue) !important; }
+        .btn-warning { background-color: var(--goeat-blue); border: none; color: white; }
+        .btn-warning:hover { background-color: var(--goeat-dark); color: white; }
 
-    /* Tabel responsif scroll bar */
-    .table-responsive::-webkit-scrollbar {
-    width: 6px;
-    }
-    .table-responsive::-webkit-scrollbar-track {
-        background: #f1f1f1;
-    }
-    .table-responsive::-webkit-scrollbar-thumb {
-        background: #888;
-        border-radius: 10px;
-    }
-    .table-responsive::-webkit-scrollbar-thumb:hover {
-        background: #555;
-    }
-    .table-responsive thead th {
-        position: sticky;
-        top: 0;
-        z-index: 10;
-        background-color: #343a40; /* Sesuaikan dengan warna header Anda */
-    }
+        /* Tabel responsif scroll bar */
+        .table-responsive::-webkit-scrollbar {
+        width: 6px;
+        }
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+        .table-responsive thead th {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: #343a40; /* Sesuaikan dengan warna header Anda */
+        }
 
-    /* --- TAMBAHAN UNTUK TABEL TRANSAKSI (RESPONSIF) --- */
-    /* Pengaturan kolom detail agar bisa panjang di desktop */
-    .kolom-detail-pesanan {
-        display: block;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        max-width: 120px; /* Lebar untuk HP agar tidak scroll jauh ke kanan */
-    }
+        /* --- TAMBAHAN UNTUK TABEL TRANSAKSI (RESPONSIF) --- */
+        /* Pengaturan kolom detail agar bisa panjang di desktop */
+        .kolom-detail-pesanan {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 120px; /* Lebar untuk HP agar tidak scroll jauh ke kanan */
+        }
 
-    /* Lebar menengah untuk Table */
-    @media (min-width: 768px) {
-        .kolom-detail-pesanan { max-width: 280px; }
-    }
+        /* Lebar menengah untuk Table */
+        @media (min-width: 768px) {
+            .kolom-detail-pesanan { max-width: 280px; }
+        }
 
-    /* Lebar maksimal untuk Desktop (Sesuai permintaan agar lebih terbaca) */
-    @media (min-width: 1200px) {
-        .kolom-detail-pesanan { max-width: 600px; }
-    }
+        /* Lebar maksimal untuk Desktop (Sesuai permintaan agar lebih terbaca) */
+        @media (min-width: 1200px) {
+            .kolom-detail-pesanan { max-width: 600px; }
+        }
 
-    /* Utility agar tabel tetap rapi */
-    .table-responsive { border: none; }
-    .text-nowrap { white-space: nowrap; } /* Gunakan class ini di <th> atau <td> kecil */
-    
-    .table td {
-        vertical-align: middle;
-        padding: 5px 2px;
-    }
-</style>
+        /* Utility agar tabel tetap rapi */
+        .table-responsive { border: none; }
+        .text-nowrap { white-space: nowrap; } /* Gunakan class ini di <th> atau <td> kecil */
+        
+        .table td {
+            vertical-align: middle;
+            padding: 5px 2px;
+        }
+    </style>
 </head>
 <body>
 <?php include 'navbar.php'; ?>
@@ -179,35 +179,35 @@ $q_trans = mysqli_query($conn, $query_str);
         </div>
 
         <div class="row g-2">
-            <div class="col-md-4">
-                <div class="card stat-card bg-primary text-white shadow">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card stat-card bg-primary text-white shadow h-100">
                     <div class="card-body d-flex align-items-center">
                         <div class="icon-box me-3"><i class="bi bi-wallet2"></i></div>
-                        <div>
+                        <div class="overflow-hidden">
                             <p class="mb-0 opacity-75">Income Hari Ini</p>
-                            <h3 class="fw-bold mb-0">Rp <?php echo number_format($total_income, 0, ',', '.'); ?></h3>
+                            <h4 class="fw-bold mb-0 text-break fs-10 fs-md-4">Rp <?php echo number_format($total_income, 0, ',', '.'); ?></h4>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card stat-card bg-success text-white shadow">
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="card stat-card bg-success text-white shadow h-100">
                     <div class="card-body d-flex align-items-center">
                         <div class="icon-box me-3"><i class="bi bi-cart-check"></i></div>
-                        <div>
+                        <div class="overflow-hidden">
                             <p class="mb-0 opacity-75">Total Terjual</p>
-                            <h3 class="fw-bold mb-0"><?php echo $total_terjual; ?> Porsi</h3>
+                            <h4 class="fw-bold mb-0 text-break fs-10 fs-md-5"><?php echo $total_terjual; ?> Porsi</h4>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="col-md-4">
-                <div class="card stat-card bg-warning text-dark shadow">
+            <div class="col-12 col-lg-4">
+                <div class="card stat-card bg-warning text-dark shadow h-100">
                     <div class="card-body d-flex align-items-center">
-                        <div class="icon-box me-3 border border-dark"><i class="bi bi-fire"></i></div>
-                        <div>
+                        <div class="icon-box me-3 border border-dark flex-shrink-0"><i class="bi bi-fire fs-2"></i></div>
+                        <div class="w-100 overflow-hidden">
                             <p class="mb-0 opacity-75">Menu Terlaris</p>
-                            <h3 class="fw-bold mb-0 text-truncate" style="max-width: 500px;"><?php echo $menu_populer; ?></h3>
+                            <h4 class="fw-bold mb-0 text-break fs-10 fs-md-5"><?php echo $menu_populer; ?></h4>
                         </div>
                     </div>
                 </div>
@@ -218,7 +218,7 @@ $q_trans = mysqli_query($conn, $query_str);
             <div class="col-lg-12">
                 <div class="card border-0 shadow-sm mb-4">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                        <h5 class="fw-bold mb-0">TRANSAKSI TERAKHIR</h5>
+                        <h5 class="fw-bold me-3">TRANSAKSI TERAKHIR</h5>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             <div>
                                 <button type="button" onclick="cetakLaporanPDF()" class="btn btn-danger rounded-pill px-3 shadow-sm">
@@ -231,7 +231,7 @@ $q_trans = mysqli_query($conn, $query_str);
                                 <span class="input-group-text bg-white">S/D</span>
                                 <input type="date" class="form-control" id="jualTglAkhir">
                             </div>
-                            <div class="input-group rounded-pill overflow-hidden border" style="width: 350px;">
+                            <div class="input-group rounded-pill overflow-hidden border" style="width: 400px;">
                                 <span class="input-group-text bg-white border-0 pe-1">
                                     <i class="bi bi-search"></i>
                                 </span>
@@ -303,7 +303,7 @@ $q_trans = mysqli_query($conn, $query_str);
                                                 </div>
                                             </td>
                                             <td>
-                                                <span class="fw-bold">Rp <?= number_format($row['total_harga'], 3, ',', '.'); ?></span>
+                                                <span class="fw-bold">Rp <?= number_format($row['total_harga'], 0, ',', '.'); ?></span>
                                             </td>
                                             <td>
                                                 <span class="badge <?= $bg_badge; ?> bg-opacity-10 text-<?= str_replace('bg-', '', $bg_badge); ?> border border-<?= str_replace('bg-', '', $bg_badge); ?> rounded-pill px-3">
